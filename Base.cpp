@@ -90,6 +90,7 @@ void CBase::Dump(const char *title, const void *pointer, int length) const
 		else
 			length = 0;
 	}
+	std::cout << std::dec;
 }
 
 const char *CBase::Now() const

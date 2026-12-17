@@ -61,11 +61,17 @@ private:
 #ifndef NO_DHT
 	Fl_Input *pBootstrapInput;
 #endif
+#ifdef ALLOW_CODEC2_1600
 	Fl_Group *pStationGroup, *pAudioGroup, *pInternetGroup, *pCodecGroup;
+#else
+	Fl_Group *pStationGroup, *pAudioGroup, *pInternetGroup;
+#endif
 #ifndef NO_DHT
 	Fl_Group *pDHTGroup;
 #endif
+#ifdef ALLOW_CODEC2_1600
 	Fl_Radio_Round_Button *pVoiceOnlyRadioButton, *pVoiceDataRadioButton;
+#endif
 	Fl_Radio_Round_Button *pIPv4RadioButton, *pIPv6RadioButton, *pDualStackRadioButton;
 	Fl_Box *pAudioInputDescBox, *pAudioOutputDescBox;
 	// helpers

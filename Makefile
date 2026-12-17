@@ -62,6 +62,7 @@ install : $(EXE) subdirs
 uninstall : subdirs
 	/bin/rm -f $(BASEDIR)/bin/$(EXE)
 	cd $(BASEDIR) && rmdir -p bin --ignore-fail-on-non-empty
+	/bin/rm -f $(CFGDIR)
 
 SUBDIRS = po
 

@@ -79,7 +79,7 @@ void CSettingsDlg::SaveWidgetStates(CFGDATA &d)
 {
 	// M17
 	d.sM17SourceCallsign.assign(pSourceCallsignInput->value());
-	d.bVoiceOnlyEnable = 1u == pVoiceOnlyRadioButton->value();
+	d.bVoiceOnlyEnable = true;  /* = 1u == pVoiceOnlyRadioButton->value(); */
 	// station
 	d.cModule = data.cModule;
 	d.dLatitude = std::atof(pLatitudeInput->value());
@@ -113,10 +113,10 @@ void CSettingsDlg::SaveWidgetStates(CFGDATA &d)
 void CSettingsDlg::SetWidgetStates(const CFGDATA &d)
 {
 	// M17
-	if (d.bVoiceOnlyEnable)
-		pVoiceOnlyRadioButton->setonly();
-	else
-		pVoiceDataRadioButton->setonly();
+	// if (d.bVoiceOnlyEnable)
+	// 	pVoiceOnlyRadioButton->setonly();
+	// else
+	// 	pVoiceDataRadioButton->setonly();
 	pSourceCallsignInput->value(d.sM17SourceCallsign.c_str());
 	SourceCallsignInput();
 	LatitudeInput();
@@ -159,7 +159,15 @@ bool CSettingsDlg::Init(CMainWindow *pMain)
 	pStationGroup = new Fl_Group(20, 30, 410, 210, _("Station"));
 	pStationGroup->labelsize(16);
 
-	pSourceCallsignInput = new Fl_Input(150, 45, 100, 30, _("My Callsign:"));
+#ifdef ALLOW_CODEC2_1600
+#define LINE1Y 45
+#define LINE2Y 150
+#else
+#define LINE1Y 60
+#define LINE2Y 138
+#endif
+
+	pSourceCallsignInput = new Fl_Input(150, LINE1Y, 100, 30, _("My Callsign:"));
 	pSourceCallsignInput->tooltip(_("Input your callsign, up to 8 characters"));
 	pSourceCallsignInput->color(FL_RED);
 	pSourceCallsignInput->labelsize(16);
@@ -167,7 +175,7 @@ bool CSettingsDlg::Init(CMainWindow *pMain)
 	pSourceCallsignInput->when(FL_WHEN_CHANGED);
 	pSourceCallsignInput->callback(&CSettingsDlg::SourceCallsignInputCB, this);
 
-	pModuleChoice = new Fl_Choice(340, 45, 50, 30, _("Module:"));
+	pModuleChoice = new Fl_Choice(340, LINE1Y, 50, 30, _("Module:"));
 	pModuleChoice->down_box(FL_BORDER_BOX);
 	pModuleChoice->tooltip(_("Assign the transceiver module"));
 	pModuleChoice->labelsize(16);
@@ -179,6 +187,7 @@ bool CSettingsDlg::Init(CMainWindow *pMain)
 		pModuleChoice->add(l.c_str());
 	}
 
+#ifdef ALLOW_CODEC2_1600
 	pCodecGroup = new Fl_Group(100, 90, 265, 40, _("Codec:"));
 	pCodecGroup->box(FL_THIN_DOWN_BOX);
 	pCodecGroup->align(FL_ALIGN_LEFT);
@@ -192,8 +201,9 @@ bool CSettingsDlg::Init(CMainWindow *pMain)
 	pVoiceDataRadioButton->tooltip(_("This is the 1600 bits/s codec"));
 	pVoiceDataRadioButton->labelsize(16);
 	pCodecGroup->end();
+#endif
 
-	pLatitudeInput = new Fl_Float_Input(100, 150, 100, 30, _("Latitude:"));
+	pLatitudeInput = new Fl_Float_Input(100, LINE2Y, 100, 30, _("Latitude:"));
 	pLatitudeInput->tooltip(_("North is +, South is -"));
 	pLatitudeInput->labelsize(16);
 	pLatitudeInput->textsize(16);
@@ -201,7 +211,7 @@ bool CSettingsDlg::Init(CMainWindow *pMain)
 	pLatitudeInput->when(FL_WHEN_CHANGED);
 	pLatitudeInput->callback(&CSettingsDlg::LatitudeInputCB, this);
 
-	pLongitudeInput = new Fl_Float_Input(300, 150, 120, 30, _("Longitude:"));
+	pLongitudeInput = new Fl_Float_Input(300, LINE2Y, 120, 30, _("Longitude:"));
 	pLongitudeInput->tooltip(_("East is +, West is -"));
 	pLongitudeInput->labelsize(16);
 	pLongitudeInput->textsize(16);
