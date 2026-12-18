@@ -85,7 +85,11 @@ void CConfigure::ReadData()
 		} else if (0 == strcmp(key, "M17SourceCallsign")) {
 			data.sM17SourceCallsign.assign(val);
 		} else if (0 == strcmp(key, "M17VoiceOnly")) {
+#ifdef ALLOW_CODEC2_1600
 			data.bVoiceOnlyEnable = IS_TRUE(*val);
+#else
+			data.bVoiceOnlyEnable = true;
+#endif
 		} else if (0 == strcmp(key, "Latitude")) {
 			data.dLatitude = std::atof(val);
 		} else if (0 == strcmp(key, "Longitude")) {
@@ -117,7 +121,11 @@ void CConfigure::WriteData()
 	file << "#Generated Automatically, DO NOT MANUALLY EDIT!" << std::endl;
 	// M17
 	file << "M17SourceCallsign='" << data.sM17SourceCallsign << "'" << std::endl;
+#ifdef ALLOW_CODEC2_1600
 	file << "M17VoiceOnly=" << (data.bVoiceOnlyEnable ? "true" : "false") << std::endl;
+#else
+	file << "M17VoiceOnly=true" << std::endl;
+#endif
 	// mode and module
 	file << "InternetType=";
 	if (data.eNetType == EInternetType::ipv6only)
@@ -145,7 +153,11 @@ void CConfigure::CopyFrom(const CFGDATA &from)
 {
 	// M17
 	data.sM17SourceCallsign.assign(from.sM17SourceCallsign);
+#ifdef ALLOW_CODEC2_1600
 	data.bVoiceOnlyEnable = from.bVoiceOnlyEnable;
+#else
+	data.bVoiceOnlyEnable = true;
+#endif
 	// mode and module
 	data.eNetType = from.eNetType;
 	data.cModule = from.cModule;
@@ -167,7 +179,11 @@ void CConfigure::CopyTo(CFGDATA &to)
 {
 	// M17
 	to.sM17SourceCallsign.assign(data.sM17SourceCallsign);
+#ifdef ALLOW_CODEC2_1600
 	to.bVoiceOnlyEnable = data.bVoiceOnlyEnable;
+#else
+	data.bVoiceOnlyEnable = true;
+#endif
 	// mode and module
 	to.eNetType = data.eNetType;
 	to.cModule = data.cModule;
